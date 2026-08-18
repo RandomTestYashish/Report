@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8fb2d4">
+<meta name="description" content="A short survey about how Gen Z manages everyday life, apps, habits and personal belongings.">
+<title>Gen Z Life Survey</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── atmospheric background ───────────────────────────── -->
+<div class="sky" aria-hidden="true">
+  <div class="sky__cloud sky__cloud--a"></div>
+  <div class="sky__cloud sky__cloud--b"></div>
+  <div class="sky__cloud sky__cloud--c"></div>
+  <div class="sky__bloom"></div>
+  <div class="sky__grid"></div>
+  <div class="sky__haze"></div>
+</div>
+
+<!-- ── application window ───────────────────────────────── -->
+<main class="app" id="app">
+
+  <header class="titlebar">
+    <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="titlebar__name">Gen Z Life Survey</span>
+    <span class="titlebar__spacer" aria-hidden="true"></span>
+  </header>
+
+  <div class="stage" id="stage">
+
+    <!-- intro -->
+    <section class="screen screen--intro is-active" id="screen-intro" aria-labelledby="intro-title">
+      <div class="intro">
+        <p class="eyebrow">Research study</p>
+        <h1 class="intro__title" id="intro-title">How Do You Manage Your&nbsp;Life?</h1>
+        <p class="intro__body">Help us understand how Gen Z manages everyday life, apps, habits &amp; personal belongings.</p>
+        <p class="meta"><span>20 questions</span><i aria-hidden="true">·</i><span>3–5 min</span></p>
+        <div class="intro__actions">
+          <button type="button" class="btn btn--primary" id="btn-start">Let’s Start <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p class="fineprint">No right or wrong answers. Just be yourself.</p>
+      </div>
+    </section>
+
+    <!-- resume -->
+    <section class="screen screen--intro" id="screen-resume" aria-labelledby="resume-title" hidden>
+      <div class="intro">
+        <p class="eyebrow">Welcome back</p>
+        <h1 class="intro__title" id="resume-title">Continue your survey?</h1>
+        <p class="intro__body">We saved your answers on this device. You can pick up where you left off.</p>
+        <p class="meta" id="resume-meta"></p>
+        <div class="intro__actions intro__actions--row">
+          <button type="button" class="btn btn--primary" id="btn-resume">Continue <span class="arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn--ghost" id="btn-restart">Start over</button>
+        </div>
+        <p class="fineprint">Starting over clears the saved answers on this device.</p>
+      </div>
+    </section>
+
+    <!-- survey -->
+    <section class="screen screen--survey" id="screen-survey" aria-labelledby="q-title" hidden>
+      <div class="progress">
+        <div class="progress__row">
+          <span class="progress__label">Progress</span>
+          <span class="progress__count" id="progress-count">01 / 20</span>
+        </div>
+        <div class="progress__track" role="progressbar" aria-label="Survey progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1" id="progress-bar">
+          <div class="progress__fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <form class="qform" id="qform" novalidate>
+        <div class="qbody" id="qbody"><!-- rendered by script.js --></div>
+      </form>
+    </section>
+
+    <!-- done -->
+    <section class="screen screen--done" id="screen-done" aria-labelledby="done-title" hidden>
+      <div class="done">
+        <div class="done__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h1 class="done__title" id="done-title">You’re all done.</h1>
+        <p class="done__lead">Thanks for sharing.</p>
+        <p class="done__body">Your answers will help us understand how people manage their everyday lives.</p>
+        <div class="intro__actions">
+          <button type="button" class="btn btn--primary" id="btn-done">Done</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- navigation -->
+  <nav class="nav" id="nav" hidden>
+    <button type="button" class="btn btn--ghost btn--back" id="btn-back"><span class="arrow" aria-hidden="true">←</span> Back</button>
+    <p class="nav__note" id="nav-note" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn--primary btn--next" id="btn-next">Continue <span class="arrow" aria-hidden="true">→</span></button>
+  </nav>
+
+</main>
+
+<p class="sr-only" role="status" aria-live="polite" id="live"></p>
+
+<script src="script.js"></script>
+</body>
+</html>
